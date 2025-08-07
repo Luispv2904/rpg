@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 12 – A Chegada</title>
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #e0e0ff;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h2 {
+      text-align: center;
+      color: #7f8aff;
+      margin-bottom: 25px;
+    }
+    #status {
+      background-color: #1b1b4f;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #7f8aff;
+      text-align: center;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #536dfe;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .choices button:hover {
+      background-color: #8e99f3;
+      color: #121212;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+
+<body>
+
+  <h2>Capítulo 12 – A Chegada</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa"></div>
+
+  <div class="choices">
+    <button id="btnExplorar">Explorar a torre escura</button>
+    <button id="btnIgnorar">Ignorar e seguir outro caminho</button>
+  </div>
+
+  <script>
+    const narrativaEl = document.getElementById('narrativa');
+    const statusEl = document.getElementById('status');
+    const btnExplorar = document.getElementById('btnExplorar');
+    const btnIgnorar = document.getElementById('btnIgnorar');
+
+    // Recupera sanidade do capítulo anterior ou começa com 60
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 60;
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffae42';
+      } else {
+        statusEl.style.color = '#7f8aff';
+      }
+    }
+
+    function mostrarNarrativa() {
+      narrativaEl.innerHTML = `
+        <p>A grama púrpura sob os pés pulsa com uma vibração estranha, enquanto o céu negro com três luas distantes acima parece observar cada movimento.</p>
+        <p>À distância, a torre escura erguida no horizonte lança sua luz intermitente nas cores azul, vermelho e roxo — as mesmas dos símbolos que brilham em nossos braços.</p>
+        <p>Dante, Sarah, Léo e Ana se entreolham com tensão. O ambiente parece carregado de magia e perigo iminente.</p>
+        <p>O que fazemos agora? Seguimos para a torre, buscando respostas — ou evitamos e tentamos encontrar outro caminho para sobreviver?</p>
+      `;
+    }
+
+    function proximaCena(escolha) {
+      if (escolha === 'explorar') {
+        sanidade = Math.max(0, sanidade - 10);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você escolheu explorar a torre. A tensão e os mistérios aumentam, afetando sua sanidade.');
+        window.location.href = 'cap13.html';
+      } else if (escolha === 'ignorar') {
+        sanidade = Math.min(100, sanidade + 5);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você decidiu evitar a torre por enquanto, ganhando um momento para respirar.');
+        window.location.href = 'cap13.html';
+      }
+    }
+
+    btnExplorar.addEventListener('click', () => proximaCena('explorar'));
+    btnIgnorar.addEventListener('click', () => proximaCena('ignorar'));
+
+    atualizarStatus();
+    mostrarNarrativa();
+  </script>
+
+</body>
+</html>

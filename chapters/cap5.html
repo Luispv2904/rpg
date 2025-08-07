@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 5 - A Escuridão Cresce</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ddd;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h2 {
+      color: #bb86fc;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    #status {
+      background: #2a2a2a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      text-align: center;
+    }
+    button {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 15px auto;
+      padding: 12px;
+      font-size: 16px;
+      color: #fff;
+      background-color: #5e35b1;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #9575cd;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 5 – A Escuridão Cresce</h2>
+
+  <div id="status">Sanidade: --</div>
+
+  <p>Após o contato com o espelho, um peso estranho se instala sobre você.</p>
+  <p>O ar ao redor parece mais pesado, as sombras mais densas. Uma voz distante sussurra seu nome, mas quando você tenta responder, tudo fica em silêncio.</p>
+  <p>Você sente a sanidade vacilar, mas ainda pode decidir seu próximo passo.</p>
+
+  <button id="btnDescansar">Tentar se acalmar (Recupera 10 de sanidade)</button>
+  <button id="btnInvestigar">Investigar a origem do sussurro (Risco de perder sanidade)</button>
+
+  <script>
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+
+    // Atualiza o display da sanidade
+    function atualizarStatus() {
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff4444';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffbb33';
+      } else {
+        statusEl.style.color = '#a8ff60';
+      }
+    }
+
+    // Ação descansar: recupera 10 de sanidade
+    function descansar() {
+      sanidade = Math.min(sanidade + 10, 100);
+      localStorage.setItem('sanidade', sanidade);
+      alert('Você respira fundo e tenta se acalmar. A sensação pesada diminui um pouco. (+10 Sanidade)');
+      atualizarStatus();
+    }
+
+    // Ação investigar: 50% chance de perder 15 de sanidade, 50% chance de não perder nada e descobrir pista
+    function investigar() {
+      const chance = Math.random();
+      if (chance < 0.5) {
+        sanidade -= 15;
+        if (sanidade < 0) sanidade = 0;
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você se aproxima da origem do sussurro, mas a escuridão dentro de você cresce e sua mente vacila. (-15 Sanidade)');
+      } else {
+        alert('Você encontra um símbolo antigo gravado na parede. Ele parece ser a chave para entender o que está acontecendo.');
+        localStorage.setItem('achouSimbolo', 'true');
+      }
+      atualizarStatus();
+      // Depois das ações, segue para o próximo capítulo
+      window.location.href = 'cap6.html';
+    }
+
+    // Eventos nos botões
+    document.getElementById('btnDescansar').addEventListener('click', descansar);
+    document.getElementById('btnInvestigar').addEventListener('click', investigar);
+
+    // Inicializa display de sanidade
+    atualizarStatus();
+  </script>
+
+</body>
+</html>

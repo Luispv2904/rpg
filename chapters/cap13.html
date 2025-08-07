@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 13 – A Primeira Provação</title>
+  <style>
+    body {
+      background-color: #0a0a23;
+      color: #e0e0ff;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h2 {
+      text-align: center;
+      color: #7f8aff;
+      margin-bottom: 25px;
+    }
+    #status {
+      background-color: #1b1b4f;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #7f8aff;
+      text-align: center;
+    }
+    #narrativa {
+      font-size: 18px;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #536dfe;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .choices button:hover {
+      background-color: #8e99f3;
+      color: #121212;
+    }
+    #battleLog {
+      background-color: #121237;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 25px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 15px;
+      white-space: pre-line;
+      color: #cfcfff;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 13 – A Primeira Provação</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa"></div>
+
+  <div class="choices" id="choices">
+    <button id="btnDefender">Preparar defesa e enfrentar a criatura</button>
+    <button id="btnFugir">Tentar fugir e se esconder</button>
+  </div>
+
+  <div id="battleLog" style="display:none;"></div>
+
+  <script>
+    const narrativaEl = document.getElementById('narrativa');
+    const statusEl = document.getElementById('status');
+    const choicesEl = document.getElementById('choices');
+    const battleLogEl = document.getElementById('battleLog');
+    const btnDefender = document.getElementById('btnDefender');
+    const btnFugir = document.getElementById('btnFugir');
+
+    // Recupera sanidade do capítulo anterior ou começa com 50
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 50;
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffae42';
+      } else {
+        statusEl.style.color = '#7f8aff';
+      }
+    }
+
+    function mostrarNarrativa() {
+      narrativaEl.textContent = `
+A noite chegou rápido naquele mundo. As estrelas formam espirais no céu, como se nos observassem.
+
+Montamos um acampamento improvisado ao pé de uma colina. Sarah está em silêncio, o anel brilha misteriosamente, mas não responde ao toque.
+
+De repente, sons pesados ecoam da floresta. Uma criatura monstruosa emerge, com quatro patas ossudas e olhos vermelhos que brilham no escuro.
+
+Você deve decidir: enfrentar a criatura ou tentar fugir e se esconder.
+
+O destino depende da sua escolha.
+      `;
+    }
+
+    // Função simples para simular um combate
+    function combate() {
+      choicesEl.style.display = 'none';
+      battleLogEl.style.display = 'block';
+      battleLogEl.textContent = 'O monstro se aproxima...\n';
+
+      let jogadorVida = 30;
+      let monstroVida = 40;
+      let turno = 1;
+
+      function ataqueJogador() {
+        let dano = Math.floor(Math.random() * 10) + 5;
+        monstroVida -= dano;
+        battleLogEl.textContent += `Você ataca e causa ${dano} de dano! Vida do monstro: ${monstroVida <= 0 ? 0 : monstroVida}\n`;
+      }
+
+      function ataqueMonstro() {
+        let dano = Math.floor(Math.random() * 8) + 3;
+        jogadorVida -= dano;
+        battleLogEl.textContent += `O monstro ataca e causa ${dano} de dano! Sua vida: ${jogadorVida <= 0 ? 0 : jogadorVida}\n`;
+      }
+
+      function rodada() {
+        if (jogadorVida <= 0) {
+          battleLogEl.textContent += "\nVocê foi derrotado pela criatura... Sua sanidade despenca.\n";
+          sanidade = Math.max(0, sanidade - 20);
+          localStorage.setItem('sanidade', sanidade);
+          atualizarStatus();
+          setTimeout(() => {
+            alert('Você perdeu a batalha e perdeu sanidade. Tente se recuperar no próximo capítulo.');
+            window.location.href = 'cap14.html';
+          }, 2500);
+          return;
+        }
+
+        if (monstroVida <= 0) {
+          battleLogEl.textContent += "\nVocê derrotou a criatura! Sua sanidade aumenta um pouco.\n";
+          sanidade = Math.min(100, sanidade + 15);
+          localStorage.setItem('sanidade', sanidade);
+          atualizarStatus();
+          setTimeout(() => {
+            alert('Parabéns! Você venceu a batalha e recuperou sanidade.');
+            window.location.href = 'cap14.html';
+          }, 2500);
+          return;
+        }
+
+        if (turno % 2 === 1) {
+          ataqueJogador();
+        } else {
+          ataqueMonstro();
+        }
+        turno++;
+        setTimeout(rodada, 1200);
+      }
+
+      rodada();
+    }
+
+    function tentarFuga() {
+      choicesEl.style.display = 'none';
+      narrativaEl.textContent = 'Você tenta fugir e se esconder na floresta densa...';
+
+      // Chance de sucesso
+      let sucesso = Math.random() < 0.6;
+
+      setTimeout(() => {
+        if (sucesso) {
+          narrativaEl.textContent += '\nVocê conseguiu escapar, mas a tensão ainda pesa em sua mente.';
+          sanidade = Math.min(100, sanidade + 5);
+        } else {
+          narrativaEl.textContent += '\nVocê foi alcançado pelo monstro e sofreu um ataque inesperado!';
+          sanidade = Math.max(0, sanidade - 15);
+        }
+        localStorage.setItem('sanidade', sanidade);
+        atualizarStatus();
+
+        setTimeout(() => {
+          alert('A situação evoluiu. Continue sua jornada no próximo capítulo.');
+          window.location.href = 'cap14.html';
+        }, 2500);
+      }, 2000);
+    }
+
+    btnDefender.addEventListener('click', combate);
+    btnFugir.addEventListener('click', tentarFuga);
+
+    atualizarStatus();
+    mostrarNarrativa();
+  </script>
+
+</body>
+</html>

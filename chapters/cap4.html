@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 4 - O Espelho</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h2 {
+      color: #a87fff;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 15px auto;
+      padding: 12px;
+      font-size: 16px;
+      color: #fff;
+      background-color: #4b148c;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #7e4bff;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 4 – O Espelho</h2>
+
+  <p>No fim do corredor, um espelho antigo se destaca.</p>
+  <p>Mas quando você olha, seu reflexo não é você.</p>
+  <p>Ele sorri de forma sinistra e sussurra palavras que você não consegue entender.</p>
+  <p>Um arrepio percorre sua espinha.</p>
+
+  <button id="btnTouch">Tocar o espelho</button>
+  <button id="btnIgnore">Ignorar e seguir em frente</button>
+
+  <script>
+    // Recupera sanidade do localStorage ou define 100 se não existir
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+
+    // Função chamada quando tocar o espelho
+    function tocarEspelho() {
+      const chance = Math.random();
+
+      if (chance < 0.6) {
+        // Perde sanidade e salva
+        sanidade -= 20;
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você toca o espelho e imagens perturbadoras invadem sua mente. (-20 Sanidade)');
+      } else {
+        // Ganha visão do futuro
+        localStorage.setItem('visaoDoFuturo', 'true');
+        alert('Você toca o espelho e recebe uma visão clara do que está por vir.');
+      }
+
+      // Vai para o próximo capítulo
+      window.location.href = 'cap5.html';
+    }
+
+    // Função chamada quando ignorar o espelho
+    function ignorarEspelho() {
+      alert('Você decide ignorar o espelho e seguir seu caminho, mas algo importante pode ter sido perdido.');
+      window.location.href = 'cap5.html';
+    }
+
+    // Associa eventos aos botões
+    document.getElementById('btnTouch').addEventListener('click', tocarEspelho);
+    document.getElementById('btnIgnore').addEventListener('click', ignorarEspelho);
+  </script>
+
+</body>
+</html>

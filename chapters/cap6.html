@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 6 - O Chamado</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #ddd;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h2 {
+      color: #bb86fc;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    #status {
+      background: #222;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      text-align: center;
+      color: #a8ff60;
+    }
+    button {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 15px auto;
+      padding: 12px;
+      font-size: 16px;
+      color: #fff;
+      background-color: #5e35b1;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #9575cd;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 6 – O Chamado</h2>
+
+  <div id="status">Sanidade: --</div>
+
+  <div id="texto"></div>
+
+  <button id="btnSeguir">Seguir o chamado</button>
+
+  <script>
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+    let achouSimbolo = localStorage.getItem('achouSimbolo') === 'true';
+
+    const statusEl = document.getElementById('status');
+    const textoEl = document.getElementById('texto');
+    const btnSeguir = document.getElementById('btnSeguir');
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff4444';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffbb33';
+      } else {
+        statusEl.style.color = '#a8ff60';
+      }
+    }
+
+    function narrar() {
+      if (sanidade <= 30) {
+        textoEl.innerHTML = `
+          <p>A marca em seu braço queima fortemente, quase como se estivesse viva. Sua mente está à beira do colapso, as vozes se tornam mais claras, mais insistentes.</p>
+          <p>Você sente uma pressão, um chamado impossível de ignorar, mesmo que seu corpo implore para fugir.</p>
+          <p><em>“Eles te escolheram. Eles precisam de você.”</em> a voz sussurra, misturando-se à sua própria confusão.</p>
+        `;
+      } else if (achouSimbolo) {
+        textoEl.innerHTML = `
+          <p>Você segura firme o papel do símbolo antigo que encontrou. Algo dentro de você se mexe, um pressentimento que a próxima etapa é inevitável.</p>
+          <p>O chamado ecoa, silencioso, quase um convite.</p>
+          <p>Mesmo sabendo dos perigos, a curiosidade e a necessidade de respostas te impulsionam a avançar.</p>
+        `;
+      } else {
+        textoEl.innerHTML = `
+          <p>O dia amanhece cinza e pesado. O peso da marca no seu braço incomoda, uma sensação de urgência que você não sabe explicar.</p>
+          <p>Fike te olha preocupado, mas não diz nada. Vocês sabem que algo está prestes a acontecer.</p>
+          <p>Um chamado distante ressoa, e o destino não espera.</p>
+        `;
+      }
+    }
+
+    function seguirChamado() {
+      // Ao seguir o chamado, o jogo vai para o próximo capítulo
+      window.location.href = 'cap7.html';
+    }
+
+    atualizarStatus();
+    narrar();
+
+    btnSeguir.addEventListener('click', seguirChamado);
+  </script>
+
+</body>
+</html>

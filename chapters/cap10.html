@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 10 – Quando o Céu se Rasga</title>
+  <style>
+    body {
+      background-color: #1a1a2e;
+      color: #eee;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.8;
+    }
+    h2 {
+      color: #f67280;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    #status {
+      background-color: #2e2e50;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #f67280;
+      text-align: center;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #ff4757;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .choices button:hover {
+      background-color: #ff6b81;
+      color: #000;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 10 – Quando o Céu se Rasga</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa"></div>
+
+  <div class="choices">
+    <button id="btnEnfrentarCriaturas">Enfrentar as criaturas</button>
+    <button id="btnFugir">Tentar fugir</button>
+  </div>
+
+  <script>
+    const narrativaEl = document.getElementById('narrativa');
+    const statusEl = document.getElementById('status');
+    const btnEnfrentar = document.getElementById('btnEnfrentarCriaturas');
+    const btnFugir = document.getElementById('btnFugir');
+
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 75;
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffa500';
+      } else {
+        statusEl.style.color = '#f67280';
+      }
+    }
+
+    function mostrarNarrativa() {
+      narrativaEl.innerHTML = `
+        <p>Depois que o espelho rachou e a pedreira começou a ruir, algo mudou para sempre.</p>
+        <p>O céu acima de nós se rasgou como um véu, revelando fendas flamejantes e relâmpagos que distorciam a realidade.</p>
+        <p>Das sombras rasgadas, criaturas monstruosas emergiram — centopeias de olhos brancos, humanoides deformados, e seres que pareciam feitos do próprio medo.</p>
+        <p>A multidão entrou em pânico, o chão começou a se fragmentar em pedaços de luz, e o mundo parecia desmoronar.</p>
+        <p>Eu senti o símbolo no meu braço queimando, uma energia intensa crescendo dentro de mim.</p>
+        <p>Fike segurou minha mão, ambos sabendo que era hora de agir.</p>
+        <p>Mas o que fazer? Enfrentar as criaturas ou tentar fugir?</p>
+      `;
+    }
+
+    function proximaCena(escolha) {
+      if (escolha === 'enfrentar') {
+        sanidade = Math.max(0, sanidade - 20);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você enfrenta as criaturas com coragem, mas o esforço mental é grande e sua sanidade diminui.');
+        window.location.href = 'cap11.html';
+      } else if (escolha === 'fugir') {
+        sanidade = Math.min(100, sanidade + 10);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você opta por fugir para preservar sua sanidade, mas a sensação de medo permanece.');
+        window.location.href = 'cap11.html';
+      }
+    }
+
+    btnEnfrentar.addEventListener('click', () => proximaCena('enfrentar'));
+    btnFugir.addEventListener('click', () => proximaCena('fugir'));
+
+    atualizarStatus();
+    mostrarNarrativa();
+  </script>
+
+</body>
+</html>

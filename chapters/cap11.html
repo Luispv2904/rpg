@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 11 – O Novo Despertar</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ddd;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h2 {
+      text-align: center;
+      color: #9c88ff;
+      margin-bottom: 25px;
+    }
+    #status {
+      background-color: #2c2c54;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #9c88ff;
+      text-align: center;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #6a89cc;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .choices button:hover {
+      background-color: #a29bfe;
+      color: #121212;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 11 – O Novo Despertar</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa"></div>
+
+  <div class="choices">
+    <button id="btnInvestigar">Investigar a origem da luz</button>
+    <button id="btnDescansar">Descansar e recuperar forças</button>
+  </div>
+
+  <script>
+    const narrativaEl = document.getElementById('narrativa');
+    const statusEl = document.getElementById('status');
+    const btnInvestigar = document.getElementById('btnInvestigar');
+    const btnDescansar = document.getElementById('btnDescansar');
+
+    // Puxa o valor de sanidade salvo no localStorage ou inicia com 75
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 75;
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffa500';
+      } else {
+        statusEl.style.color = '#9c88ff';
+      }
+    }
+
+    function mostrarNarrativa() {
+      narrativaEl.innerHTML = `
+        <p>Após a intensa batalha ou fuga, um silêncio estranho domina o campo.</p>
+        <p>Ao longe, uma luz misteriosa pulsa com intensidade crescente — como se chamasse diretamente por nós.</p>
+        <p>Fike e eu trocamos olhares. Algo dentro de nós sabe que este momento pode ser decisivo.</p>
+        <p>Mas o cansaço e o medo ainda pesam. Será que devemos seguir essa luz desconhecida ou aproveitar o momento para nos recuperar?</p>
+      `;
+    }
+
+    function proximaCena(escolha) {
+      if (escolha === 'investigar') {
+        sanidade = Math.max(0, sanidade - 15);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você decide seguir a luz. A pressão sobre sua mente aumenta, mas você está determinado.');
+        window.location.href = 'cap12.html'; // Próximo capítulo
+      } else if (escolha === 'descansar') {
+        sanidade = Math.min(100, sanidade + 20);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você escolhe descansar para recuperar a sanidade e forças, preparando-se para o que virá.');
+        window.location.href = 'cap12.html'; // Próximo capítulo
+      }
+    }
+
+    btnInvestigar.addEventListener('click', () => proximaCena('investigar'));
+    btnDescansar.addEventListener('click', () => proximaCena('descansar'));
+
+    atualizarStatus();
+    mostrarNarrativa();
+  </script>
+
+</body>
+</html>

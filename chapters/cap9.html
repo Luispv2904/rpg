@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 9 – O Sussurro das Pedras</title>
+  <style>
+    body {
+      background-color: #12121b;
+      color: #ddd;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h2 {
+      color: #9f7aea;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    #status {
+      background-color: #222;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #b084f5;
+      text-align: center;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #7c3aed;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .choices button:hover {
+      background-color: #9d4edd;
+      color: #000;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 9 – O Sussurro das Pedras</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa"></div>
+
+  <div class="choices">
+    <button id="btnExaminarTotens">Examinar os totens</button>
+    <button id="btnIgnorarTotens">Ignorar e seguir para o espelho</button>
+  </div>
+
+  <script>
+    const narrativaEl = document.getElementById('narrativa');
+    const statusEl = document.getElementById('status');
+    const btnExaminarTotens = document.getElementById('btnExaminarTotens');
+    const btnIgnorarTotens = document.getElementById('btnIgnorarTotens');
+
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 85;
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffbb33';
+      } else {
+        statusEl.style.color = '#b084f5';
+      }
+    }
+
+    function mostrarNarrativa() {
+      let texto = `
+        <p>Desde a noite do bosque, tudo parecia ainda mais estranho.</p>
+        <p>Chegamos à velha pedreira, onde pedras empilhadas formavam totens antigos cobertos por símbolos idênticos aos que carregávamos em nossos braços.</p>
+        <p>O ar estava pesado, e um sussurro fraco parecia vir de todas as direções, mas ninguém conseguia entender as palavras.</p>
+        <p>Ao nos aproximarmos, o chão tremia levemente e as pedras começaram a brilhar em azul, vermelho e roxo — as cores das nossas marcas.</p>
+      `;
+
+      if (sanidade < 50) {
+        texto += `
+          <p>Minha mente vacilava com as visões distorcidas, e o sussurro parecia querer me puxar para dentro da escuridão.</p>
+        `;
+      } else {
+        texto += `
+          <p>Apesar do medo, consegui focar e compreender que aquelas pedras guardavam algo importante para nós.</p>
+        `;
+      }
+
+      texto += `
+        <p>Ao centro, um espelho antigo brilhava com uma luz tênue, refletindo imagens de três jovens que pareciam nos conhecer.</p>
+      `;
+
+      narrativaEl.innerHTML = texto;
+    }
+
+    function proximaCena(escolha) {
+      if (escolha === 'examinar') {
+        sanidade = Math.max(0, sanidade - 10);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você examinou os totens atentamente. A tensão diminui, mas a pressão mental afeta sua sanidade.');
+        window.location.href = 'cap10.html';
+      } else if (escolha === 'ignorar') {
+        sanidade = Math.min(100, sanidade + 5);
+        localStorage.setItem('sanidade', sanidade);
+        alert('Você decide seguir direto para o espelho, tentando poupar sua mente do peso dos totens.');
+        window.location.href = 'cap10.html';
+      }
+    }
+
+    btnExaminarTotens.addEventListener('click', () => proximaCena('examinar'));
+    btnIgnorarTotens.addEventListener('click', () => proximaCena('ignorar'));
+
+    atualizarStatus();
+    mostrarNarrativa();
+  </script>
+
+</body>
+</html>

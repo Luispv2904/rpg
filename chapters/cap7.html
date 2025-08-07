@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 7 - A Primeira Porta</title>
+  <style>
+    body {
+      background-color: #0d0d12;
+      color: #eee;
+      font-family: 'Georgia', serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h2 {
+      color: #8fbcbb;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    #status {
+      background-color: #222;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #a0e7e5;
+      text-align: center;
+    }
+    .choices button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      font-size: 17px;
+      background-color: #5b8fb9;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+    .choices button:hover {
+      background-color: #90caf9;
+      color: #000;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+
+  <h2>Capítulo 7 – A Primeira Porta</h2>
+  <div id="status">Sanidade: --</div>
+
+  <div id="narrativa">
+    <p>Finalmente, a noite da lua cheia chegou. Seu braço queima com a marca e o mapa na mão parece pulsar, indicando o caminho. Vocês se aproximam do terreno baldio onde uma porta antiga os espera.</p>
+    <p>A porta tem o símbolo que vocês tanto viram — e que brilhou quando vocês tocaram nela pela primeira vez. O ar ao redor é frio e denso. É agora ou nunca.</p>
+    <p>Do lado da porta, o caminho se divide em duas opções: uma passagem clara iluminada por tochas, e outra escura, tomada por sombras inquietas.</p>
+    <p>O que vocês fazem?</p>
+  </div>
+
+  <div class="choices">
+    <button id="btnLuz">Seguir pelo caminho iluminado</button>
+    <button id="btnSombra">Seguir pelo caminho sombrio</button>
+  </div>
+
+  <script>
+    // Recuperar sanidade do capítulo anterior ou inicial
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+    const statusEl = document.getElementById('status');
+    const narrativaEl = document.getElementById('narrativa');
+    const btnLuz = document.getElementById('btnLuz');
+    const btnSombra = document.getElementById('btnSombra');
+
+    function atualizarStatus() {
+      statusEl.textContent = `Sanidade: ${sanidade}`;
+      if (sanidade <= 30) {
+        statusEl.style.color = '#ff5555';
+      } else if (sanidade <= 60) {
+        statusEl.style.color = '#ffbb33';
+      } else {
+        statusEl.style.color = '#a0e7e5';
+      }
+    }
+
+    function proximaCena(caminho) {
+      // Modifica sanidade e escolhe próximo capítulo com base na escolha
+      if (caminho === 'luz') {
+        // Passagem iluminada, sanidade aumenta
+        sanidade = Math.min(100, sanidade + 10);
+        localStorage.setItem('sanidade', sanidade);
+        localStorage.setItem('ultimo_caminho', 'luz');
+        alert('Você escolheu o caminho da luz. Sua sanidade melhora.');
+        window.location.href = 'cap8.html';
+      } else if (caminho === 'sombra') {
+        // Passagem sombria, sanidade diminui
+        sanidade = Math.max(0, sanidade - 20);
+        localStorage.setItem('sanidade', sanidade);
+        localStorage.setItem('ultimo_caminho', 'sombra');
+        alert('Você escolheu o caminho sombrio. Sua sanidade está abalada.');
+        window.location.href = 'cap8.html';
+      }
+    }
+
+    btnLuz.addEventListener('click', () => proximaCena('luz'));
+    btnSombra.addEventListener('click', () => proximaCena('sombra'));
+
+    atualizarStatus();
+  </script>
+
+</body>
+</html>

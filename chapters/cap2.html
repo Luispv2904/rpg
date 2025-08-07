@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 2 - A Ala Esquecida</title>
+  <style>
+    body {
+      background-color: #1b1b1b;
+      color: #eee;
+      font-family: 'Georgia', serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      background-color: #2c2c2c;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h2 {
+      color: #fff;
+    }
+    button {
+      display: block;
+      margin: 15px 0;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #666;
+    }
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+  <div class="container">
+    <h2>Capítulo 2 – A Ala Esquecida</h2>
+    <p>Você segue pelo corredor vazio. No fim, uma porta de metal entreaberta leva a uma ala abandonada do hospital.</p>
+    <p>Papéis estão espalhados pelo chão. Máquinas desconectadas e documentos antigos enchem a sala. Um fichário chama sua atenção.</p>
+    <p>Seu nome está nele.</p>
+    <p>O que você faz?</p>
+
+    <button onclick="lerFicha()">Ler sua ficha médica</button>
+    <button onclick="vasculharAla()">Ignorar e vasculhar a ala</button>
+  </div>
+
+  <script>
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+
+    function lerFicha() {
+      sanidade -= 10;
+      localStorage.setItem('sanidade', sanidade);
+      alert('As informações são perturbadoras demais... (-10 Sanidade)');
+      window.location.href = 'cap3.html';
+    }
+
+    function vasculharAla() {
+      localStorage.setItem('item_misterioso', 'true');
+      alert('Você encontra um objeto estranho e metálico. Pode ser útil.');
+      window.location.href = 'cap3.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Um Dia de RPG</title>
+  <style>
+    body {
+      background-color: #0e0e0e;
+      color: #e0e0e0;
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      padding: 40px;
+      max-width: 800px;
+      margin: 60px auto 0 auto;
+      background-color: #1c1c1c;
+      box-shadow: 0 0 15px #000;
+      border-radius: 8px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #f5f5f5;
+      margin-bottom: 0.5em;
+    }
+    button {
+      background-color: #3a3a3a;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover:not(:disabled) {
+      background-color: #5a5a5a;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #222;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 1.2em;
+    }
+    .status-bar div {
+      flex: 1;
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      margin-top: 20px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="start-screen">
+    <h1>🎲 Um Dia de RPG</h1>
+    <p>Prepare-se para mergulhar em uma aventura sombria e misteriosa onde suas decisões moldam o destino da realidade.</p>
+
+    <div id="status-bar" class="status-bar" style="display:none;">
+      <div>❤️ Vida: <span id="vida">100</span></div>
+      <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+    </div>
+
+    <div id="login-area">
+      <input type="text" id="player-name" placeholder="Digite seu nome" autocomplete="off" />
+      <br />
+      <button id="start-btn" disabled>Iniciar Jogo</button>
+    </div>
+
+    <div id="continue-area" style="margin-top: 20px; display:none;">
+      <p>Olá, <span id="saved-name"></span>! Você tem um jogo salvo.</p>
+      <button id="continue-btn">Continuar Jogo</button>
+      <button id="newgame-btn" style="margin-left:10px; background-color:#cd5757;">Novo Jogo</button>
+    </div>
+  </div>
+
+  <script>
+    // Elementos DOM
+    const playerNameInput = document.getElementById('player-name');
+    const startBtn = document.getElementById('start-btn');
+    const continueArea = document.getElementById('continue-area');
+    const savedNameSpan = document.getElementById('saved-name');
+    const continueBtn = document.getElementById('continue-btn');
+    const newgameBtn = document.getElementById('newgame-btn');
+    const loginArea = document.getElementById('login-area');
+    const statusBar = document.getElementById('status-bar');
+    const vidaSpan = document.getElementById('vida');
+    const sanidadeSpan = document.getElementById('sanidade');
+
+    // Checar se tem progresso salvo no localStorage
+    function hasSave() {
+      return localStorage.getItem('playerName') !== null &&
+             localStorage.getItem('vida') !== null &&
+             localStorage.getItem('sanidade') !== null &&
+             localStorage.getItem('chapter') !== null;
+    }
+
+    // Atualiza a barra de status com valores salvos
+    function updateStatusBar() {
+      vidaSpan.textContent = localStorage.getItem('vida') || 100;
+      sanidadeSpan.textContent = localStorage.getItem('sanidade') || 100;
+    }
+
+    // Inicializa a tela
+    function init() {
+      if (hasSave()) {
+        // Tem jogo salvo
+        savedNameSpan.textContent = localStorage.getItem('playerName');
+        updateStatusBar();
+        statusBar.style.display = 'flex';
+        continueArea.style.display = 'block';
+        loginArea.style.display = 'none';
+      } else {
+        // Sem jogo salvo, mostra login
+        continueArea.style.display = 'none';
+        loginArea.style.display = 'block';
+        statusBar.style.display = 'none';
+      }
+      startBtn.disabled = true;
+    }
+
+    // Validar input para habilitar botão iniciar
+    playerNameInput.addEventListener('input', () => {
+      startBtn.disabled = playerNameInput.value.trim().length === 0;
+    });
+
+    // Iniciar novo jogo
+    startBtn.addEventListener('click', () => {
+      const name = playerNameInput.value.trim();
+      if (name === '') {
+        alert('Por favor, digite seu nome.');
+        return;
+      }
+      // Salvar dados iniciais
+      localStorage.setItem('playerName', name);
+      localStorage.setItem('vida', 100);
+      localStorage.setItem('sanidade', 100);
+      localStorage.setItem('chapter', 'cap0'); // capítulo inicial
+      // Redirecionar para o capítulo 0 (ou outro arquivo)
+      window.location.href = 'chapters/cap0.html';
+    });
+
+    // Continuar jogo salvo
+    continueBtn.addEventListener('click', () => {
+      const chapter = localStorage.getItem('chapter') || 'cap0';
+      window.location.href = `chapters/${chapter}.html`;
+    });
+
+    // Novo jogo - limpa o save e volta para login
+    newgameBtn.addEventListener('click', () => {
+      if (confirm('Deseja realmente começar um novo jogo? O progresso salvo será perdido.')) {
+        localStorage.clear();
+        location.reload();
+      }
+    });
+
+    // Inicializa tela ao carregar
+    window.onload = init;
+  </script>
+</body>
+</html>

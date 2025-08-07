@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 0 - O Acidente</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #eee;
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px;
+      background-color: #1e1e1e;
+      border-radius: 8px;
+    }
+    h2 {
+      color: #f2f2f2;
+    }
+    button {
+      display: block;
+      margin: 20px 0;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    
+  </style>
+</head>
+<div class="status-bar">
+  <div>❤️ Vida: <span id="vida">100</span></div>
+  <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+</div>
+
+<style>
+  .status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 10px 0;
+    font-size: 1.2em;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    font-family: 'Georgia', serif;
+  }
+  .status-bar div {
+    user-select: none;
+  }
+  body {
+    padding-top: 50px; /* espaço para a barra fixa */
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    margin: 0;
+  }
+</style>
+
+<script>
+  function atualizarStatus() {
+    const vida = localStorage.getItem('vida') || 100;
+    const sanidade = localStorage.getItem('sanidade') || 100;
+    document.getElementById('vida').textContent = vida;
+    document.getElementById('sanidade').textContent = sanidade;
+  }
+
+  // Atualiza a barra ao carregar a página
+  window.onload = atualizarStatus;
+</script>
+<body>
+  <div class="container">
+    <h2>Capítulo 0 – O Acidente</h2>
+    <p>Você está voltando da escola quando um carro surge em alta velocidade. Um barulho ensurdecedor. Um clarão. E então... o vazio.</p>
+    <p>Você acorda no chão, com a cabeça latejando. A rua está deserta. O céu está estranho. Cinza. Parado.</p>
+    <p>O que você faz?</p>
+    <button onclick="levantar()">Tentar levantar-se</button>
+    <button onclick="ficarImovel()">Ficar imóvel e tentar entender onde está</button>
+  </div>
+
+  <script>
+    let vida = parseInt(localStorage.getItem('vida')) || 100;
+    let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+
+    function levantar() {
+      vida -= 20;
+      localStorage.setItem('vida', vida);
+      alert('Você sente uma dor intensa ao tentar se mover. (-20 Vida)');
+      window.location.href = 'cap1.html';
+    }
+
+    function ficarImovel() {
+      sanidade -= 15;
+      localStorage.setItem('sanidade', sanidade);
+      alert('O silêncio e a imobilidade são sufocantes. Algo dentro de você começa a ruir. (-15 Sanidade)');
+      window.location.href = 'cap1.html';
+    }
+  </script>
+</body>
+</html>

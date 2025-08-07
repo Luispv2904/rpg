@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capítulo 1 - O Hospital</title>
+  <style>
+    /* Reset e base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0e0e0e;
+      color: #e0e0e0;
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding-top: 60px; /* Espaço para a barra fixa */
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px;
+      background-color: #1c1c1c;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    }
+    h2 {
+      color: #f5f5f5;
+    }
+    p {
+      line-height: 1.6;
+    }
+    button {
+      display: block;
+      margin: 20px 0;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+      max-width: 400px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    /* Barra de status fixa */
+    .status-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #222;
+      color: #eee;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 12px 0;
+      font-size: 1.2em;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      font-family: 'Georgia', serif;
+      user-select: none;
+    }
+    .status-bar div {
+      min-width: 120px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <div>❤️ Vida: <span id="vida">100</span></div>
+    <div>🧠 Sanidade: <span id="sanidade">100</span></div>
+  </div>
+
+  <div class="container">
+    <h2>Capítulo 1 – O Hospital</h2>
+    <p>Você desperta em uma cama de hospital. Mas algo está errado. O ambiente é limpo demais, branco demais. Tudo está em silêncio.</p>
+    <p>O monitor cardíaco está desligado. Nenhuma alma viva parece estar por perto. Você está sozinho.</p>
+    <p>O que deseja fazer?</p>
+
+    <button onclick="explorar()">Levantar da cama e explorar o corredor</button>
+    <button onclick="tocarBotao()">Tocar o botão de emergência</button>
+  </div>
+
+  <script>
+    // Função para atualizar as barras de status na tela
+    function atualizarStatus() {
+      let vida = parseInt(localStorage.getItem('vida'));
+      let sanidade = parseInt(localStorage.getItem('sanidade'));
+
+      // Se não existir valor salvo, inicializa em 100
+      if (isNaN(vida)) {
+        vida = 100;
+        localStorage.setItem('vida', vida);
+      }
+      if (isNaN(sanidade)) {
+        sanidade = 100;
+        localStorage.setItem('sanidade', sanidade);
+      }
+
+      document.getElementById('vida').textContent = vida;
+      document.getElementById('sanidade').textContent = sanidade;
+    }
+
+    // Chama a função ao carregar a página
+    window.onload = atualizarStatus;
+
+    // Funções para botões
+    function explorar() {
+      let sanidade = parseInt(localStorage.getItem('sanidade')) || 100;
+      sanidade = Math.min(sanidade + 5, 100); // máximo 100
+      localStorage.setItem('sanidade', sanidade);
+      alert('Você sente que está assumindo o controle da situação. (+5 Sanidade)');
+      window.location.href = 'cap2.html';
+    }
+
+    function tocarBotao() {
+      localStorage.setItem('evento_botao', 'true');
+      alert('Nada acontece. O botão não emite som. Mas talvez... isso tenha ativado algo.');
+      window.location.href = 'cap2.html';
+    }
+  </script>
+</body>
+</html>
